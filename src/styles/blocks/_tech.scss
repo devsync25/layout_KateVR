@@ -1,0 +1,307 @@
+@use '../utils' as *;
+
+.tech {
+  padding-block: 50px;
+
+  @include on('tablet') {
+    padding-block: 80px;
+  }
+
+  @include on('desktop') {
+    padding-block: 100px;
+  }
+
+  @include on('wide') {
+    padding-block: 160px;
+  }
+
+  &__container {
+    row-gap: 47px;
+
+    @include grid;
+
+    @include on('tablet') {
+      row-gap: 57px;
+    }
+
+    @include on('desktop') {
+      row-gap: 80px;
+    }
+  }
+
+  &__title,
+  &__device {
+    grid-column: 1 / -1;
+  }
+
+  &__title {
+    @include on('desktop') {
+      grid-column: 9 / -1;
+    }
+
+    @include on('wide') {
+      grid-column: 12 / -1;
+    }
+  }
+
+  &__title-accent {
+    font-weight: $fw-regular;
+    color: $c-accent;
+  }
+
+  &__device {
+    position: relative;
+    justify-self: center;
+    width: 70%;
+
+    @include on('tablet') {
+      width: 50%;
+    }
+
+    @include on('desktop') {
+      width: 1060px;
+      height: 352px;
+    }
+
+    @include on('wide') {
+      grid-column: 3 / 16;
+      justify-self: stretch;
+      width: auto;
+    }
+  }
+
+  &__picture {
+    display: block;
+
+    @include on('desktop') {
+      position: absolute;
+      top: 57px;
+      left: 338px;
+      width: 313px;
+    }
+
+    @include on('wide') {
+      z-index: 1;
+      left: 358px;
+    }
+  }
+
+  &__img {
+    width: 100%;
+  }
+
+  &__list {
+    @extend %reset-list;
+  }
+
+  &__item {
+    @include on('desktop') {
+      position: absolute;
+      width: 250px;
+    }
+  }
+
+  &__item--sensor {
+    --x: 39%;
+    --y: 0%;
+    --line-x: 97px;
+    --line-y: 8px;
+    --line-w: 404px;
+
+    @include on('tablet') {
+      --x: 26%;
+      --y: 1%;
+    }
+
+    @include on('desktop') {
+      top: 0;
+      left: 0;
+    }
+
+    @include on('wide') {
+      --line-x: 90px;
+      --line-w: 431px;
+    }
+  }
+
+  &__item--connection {
+    --x: 77%;
+    --y: 48%;
+    --line-x: 130px;
+    --line-y: -99px;
+    --line-w: 134px;
+
+    @include on('tablet') {
+      --x: 78%;
+      --y: 50%;
+    }
+
+    @include on('desktop') {
+      top: 217px;
+      left: 90px;
+    }
+
+    @include on('wide') {
+      --line-x: 137px;
+      --line-w: 241px;
+
+      left: 0;
+    }
+  }
+
+  &__item--batteries {
+    --x: -1%;
+    --y: 87%;
+    --line-x: -217px;
+    --line-y: 8px;
+    --line-w: 192px;
+
+    @include on('tablet') {
+      --x: -9%;
+      --y: 86%;
+    }
+
+    @include on('desktop') {
+      top: 0;
+      left: 720px;
+      width: 340px;
+    }
+
+    @include on('wide') {
+      --line-x: -300px;
+      --line-w: 283px;
+
+      left: 828px;
+      width: 348px;
+    }
+  }
+
+  &__toggle {
+    @extend %reset-button;
+
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+
+    aspect-ratio: 1;
+    width: 17.4%;
+    border-radius: 50%;
+
+    background-color: $c-accent;
+
+    transition: opacity $transition;
+
+    @include on('tablet') {
+      width: 62px;
+      height: 62px;
+    }
+
+    @include on-hover {
+      opacity: 0.8;
+    }
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      width: 12px;
+      height: 1px;
+
+      background-color: $c-white;
+
+      @include on('tablet') {
+        width: 22px;
+      }
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      transition: transform $transition;
+    }
+
+    &[aria-expanded='true']::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    @include on('desktop') {
+      display: none;
+    }
+  }
+
+  &__info {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%);
+
+    display: none;
+
+    width: max-content;
+    max-width: 240px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 4px;
+
+    font-size: $fs-text-3-mob;
+    color: $c-background-color $c-dark;
+
+    @include on('desktop') {
+      position: static;
+      transform: none;
+
+      display: block;
+
+      width: auto;
+      max-width: none;
+      margin-top: 0;
+      padding: 0;
+
+      background: none;
+    }
+  }
+
+  &[aria-expanded='true'] + .tech__info {
+    display: block;
+  }
+
+  &__item-title {
+    color: $c-white;
+
+    @include on('desktop') {
+      font-size: 18px;
+      line-height: normal;
+    }
+  }
+
+  &__specs {
+    @extend %reset-list;
+
+    margin-top: 8px;
+
+    @include on('desktop') {
+      margin-top: 20px;
+    }
+  }
+
+  &__line {
+    display: none;
+
+    @include on('desktop') {
+      position: absolute;
+      top: var(--line-y);
+      left: var(--line-x);
+
+      display: block;
+
+      width: var(--line-w);
+      max-width: none;
+    }
+  }
+}

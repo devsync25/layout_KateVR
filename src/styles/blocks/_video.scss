@@ -1,0 +1,67 @@
+@use '../utils' as *;
+
+.video {
+  width: min(880px, calc(100% - 40px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+
+  color: $c-white;
+
+  background-color: #000;
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+
+  &__frame {
+    display: block;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border: 0;
+  }
+
+  &__close {
+    @extend %reset-button;
+
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: 12px;
+
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+
+    background-color: rgba(0, 0, 0, 0.6);
+
+    transition: color $transition;
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+
+      width: 18px;
+      height: 2px;
+
+      background-color: currentColor;
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    @include on-hover {
+      color: $c-accent;
+    }
+  }
+}
+
+body:has(.video[open]) {
+  overflow: hidden;
+}

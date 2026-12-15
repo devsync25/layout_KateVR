@@ -40,6 +40,10 @@
     @include on('tablet') {
       text-align: center;
     }
+
+    @include on('desktop') {
+      margin-top: 18px;
+    }
   }
 
   &__list {
@@ -47,12 +51,16 @@
 
     display: grid;
     grid-template-columns: subgrid;
-    row-gap: 32px;
-    margin-top: 32px;
+    row-gap: 26px;
+    margin-top: 42px;
 
     @include on('tablet') {
       row-gap: 40px;
-      margin-top: 48px;
+      margin-top: 56px;
+    }
+
+    @include on('desktop') {
+      margin-top: 80px;
     }
   }
 
@@ -60,11 +68,11 @@
     display: flex;
     grid-column: 1 / -1;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
 
     @include on('tablet') {
       grid-column: span 3;
-      gap: 12px;
+      gap: 20px;
       align-items: center;
       text-align: center;
     }
@@ -84,6 +92,10 @@
       height: 83px;
     }
 
+    @include on('desktop') {
+      margin-bottom: 12px;
+    }
+
     @include on-hover {
       transform: scale(1.15);
     }
@@ -99,12 +111,13 @@
     color: $c-gray;
 
     @include on('tablet') {
-      overflow: hidden;
+      overflow: visible;
       display: block;
       -webkit-line-clamp: none;
       line-clamp: none;
 
       font-size: $fs-text-2;
+      line-height: 1.7;
     }
   }
 }

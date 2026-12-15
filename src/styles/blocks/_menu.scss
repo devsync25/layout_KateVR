@@ -1,0 +1,235 @@
+@use '../utils' as *;
+
+@mixin band {
+  background-color: rgba(0, 0, 0, 0.35);
+  clip-path: inset(0 -100vmax);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35);
+}
+
+.menu {
+  overflow-y: auto;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  color: $c-white;
+
+  background-color: $c-gradient-start;
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+
+  @include on('tablet') {
+    inset-block-end: auto;
+    height: fit-content;
+    min-height: min(568px, 100%);
+    max-height: 100%;
+  }
+
+  &__screen {
+    padding-block: 20px 40px;
+
+    @include container;
+    @include grid;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__close,
+  &__back {
+    @extend %reset-button;
+
+    position: relative;
+
+    grid-row: 1;
+    align-self: center;
+
+    width: 20px;
+    height: 20px;
+
+    transition: color $transition;
+
+    @include on('tablet') {
+      width: 30px;
+    }
+
+    @include on-hover {
+      color: $c-accent;
+    }
+  }
+
+  &__close {
+    grid-column: -2 / -1;
+    justify-self: end;
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+
+      width: 18px;
+      height: 1px;
+
+      background-color: currentColor;
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  }
+
+  &__back {
+    grid-column: 1 / 2;
+    justify-self: start;
+
+    &::before {
+      content: '';
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-30%, -50%) rotate(45deg);
+
+      width: 10px;
+      height: 10px;
+      border-bottom: 1px solid currentColor;
+      border-left: 1px solid currentColor;
+    }
+  }
+
+  &__nav,
+  &__list,
+  &__title,
+  &__text,
+  &__links,
+  &__contacts {
+    grid-column: 1 / -1;
+
+    @include on('tablet') {
+      grid-column: 2 / -1;
+    }
+  }
+
+  &__nav,
+  &__screen > &__list {
+    grid-row: 2;
+    margin-top: 34px;
+
+    @include on('tablet') {
+      margin-top: 57px;
+    }
+  }
+
+  &__list,
+  &__links {
+    @extend %reset-list;
+  }
+
+  &__list > &__item {
+    &:has(.menu__link:focus-visible),
+    &:has([aria-current='true']) {
+      @include band;
+    }
+
+    @include on-hover {
+      @include band;
+    }
+  }
+
+  &__link {
+    @extend %reset-button;
+
+    display: block;
+
+    width: 100%;
+    padding-block: 12px;
+
+    font-weight: $fw-medium;
+    text-align: left;
+
+    transition: color $transition;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible,
+    &[aria-current='true'] {
+      color: $c-accent;
+    }
+
+    @include on-hover {
+      color: $c-accent;
+    }
+  }
+
+  &__title {
+    margin-top: 28px;
+    font-size: $fs-h2-mob;
+    line-height: $lh-heading;
+  }
+
+  &__title-accent {
+    font-weight: $fw-regular;
+    color: $c-accent;
+  }
+
+  &__text {
+    margin-top: 24px;
+    font-size: $fs-text-2;
+    line-height: 1.7;
+    color: $c-gray;
+  }
+
+  &__title + &__text {
+    margin-top: 32px;
+  }
+
+  &__inline-link {
+    font-size: $fs-text-2;
+    color: $c-accent;
+
+    @include hover(color, $c-white);
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 38px;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-top: 26px;
+
+    font-style: normal;
+  }
+
+  &__contact {
+    font-size: $fs-text-2;
+    line-height: 1.7;
+    color: $c-gray;
+
+    @include hover(color, $c-accent);
+  }
+}
+
+body:has(.menu[open]) {
+  overflow: hidden;
+}

@@ -1,0 +1,300 @@
+@use '../utils/' as *;
+
+.contact {
+  padding-block: 50px;
+
+  @include on('tablet') {
+    padding-block: 70px 130px;
+  }
+
+  @include on('desktop') {
+    padding-block: 100px;
+  }
+
+  &__container {
+    @include grid;
+
+    @include on('tablet') {
+      grid-template-rows: auto auto auto 1fr;
+    }
+  }
+
+  &__hint,
+  &__title,
+  &__form,
+  &__note,
+  &__details {
+    grid-column: 1 / -1;
+  }
+
+  &__hint,
+  &__title,
+  &__note,
+  &__details {
+    @include on('tablet') {
+      grid-column: 1 / 4;
+    }
+
+    @include on('desktop') {
+      grid-column: 1 / 6;
+    }
+
+    @include on('wide') {
+      grid-column: 1 / 8;
+    }
+  }
+
+  &__hint {
+    margin-bottom: 11px;
+    font-size: $fs-text-3-mob;
+    color: $c-accent;
+
+    @include on('tablet') {
+      grid-row: 1;
+      margin-top: 24px;
+    }
+  }
+
+  &__title {
+    @include on('tablet') {
+      grid-row: 2;
+    }
+  }
+
+  &__title-accent {
+    font-weight: $fw-regular;
+    color: $c-accent;
+  }
+
+  &__note {
+    margin-top: 24px;
+    font-size: $fs-text-3-mob;
+    color: $c-gray;
+
+    @include on('tablet') {
+      grid-row: 3;
+      margin-top: 51px;
+      font-size: $fs-text-2;
+    }
+
+    @include on('desktop') {
+      margin-top: 17px;
+    }
+  }
+
+  &__details {
+    display: none;
+    font-style: normal;
+
+    @include on('tablet') {
+      display: flex;
+      grid-row: 4;
+      flex-direction: column;
+      gap: 4px;
+      align-self: start;
+
+      margin-top: 74px;
+    }
+
+    @include on('desktop') {
+      margin-top: 60px;
+    }
+  }
+
+  &__link {
+    font-size: $fs-text-2;
+    color: $c-gray;
+
+    @include hover(color, $c-accent);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+
+    @include on('tablet') {
+      grid-column: 4 / 7;
+      grid-row: 1 / 5;
+      margin-top: 0;
+    }
+
+    @include on('desktop') {
+      grid-column: 7 / 13;
+    }
+
+    @include on('wide') {
+      grid-column: 9 / 17;
+    }
+  }
+
+  &__field {
+    position: relative;
+  }
+
+  &__input {
+    display: block;
+
+    width: 100%;
+    height: 64px;
+    padding: 30px 0 6px;
+    border: 0;
+    border-bottom: 1px solid $c-dark;
+    border-radius: 0;
+
+    font-size: $fs-text-2;
+    color: $c-white;
+
+    background: none;
+    outline: none;
+
+    transition: border-color $transition;
+
+    &::placeholder {
+      color: transparent;
+      transition: color $transition;
+    }
+
+    &:focus {
+      border-bottom-color: $c-accent;
+
+      &::placeholder {
+        color: $c-gray;
+      }
+    }
+
+    &:not(:placeholder-shown) {
+      border-bottom-color: $c-accent;
+    }
+
+    &--message {
+      resize: none;
+      height: 88px;
+      line-height: 1.5;
+    }
+  }
+
+  &__error {
+    pointer-events: none;
+
+    position: absolute;
+    top: 4px;
+    left: 0;
+
+    font-size: $fs-text-3-mob;
+    color: $c-error;
+  }
+
+  &__field:has(.contact__input:placeholder-shown) &__error {
+    top: 24px;
+    font-size: $fs-text-2;
+  }
+
+  &__field--error &__input {
+    border-bottom-color: $c-error;
+  }
+
+  &__label {
+    pointer-events: none;
+
+    position: absolute;
+    top: 24px;
+    left: 0;
+
+    font-size: $fs-text-2;
+    color: $c-gray;
+
+    transition:
+      top $transition,
+      font-size $transition,
+      color $transition;
+  }
+
+  &__field--error &__label {
+    visibility: hidden;
+  }
+
+  &__input:focus + &__label,
+  &__input:not(:placeholder-shown) + &__label {
+    top: 4px;
+    font-size: $fs-text-3-mob;
+    color: $c-accent;
+  }
+
+  &__input:-webkit-autofill + &__label {
+    top: 4px;
+    font-size: $fs-text-3-mob;
+    color: $c-accent;
+  }
+
+  &__input:-webkit-autofill,
+  &__input:-webkit-autofill:hover,
+  &__input:-webkit-autofill:focus {
+    border-bottom-color: $c-accent;
+    caret-color: $c-white;
+    transition: background-color 5000s ease-in-out 0s;
+
+    -webkit-text-fill-color: $c-white;
+  }
+
+  &__submit {
+    margin-top: 30px;
+
+    @include on('tablet') {
+      align-self: flex-start;
+      margin-top: 48px;
+    }
+
+    @include on('desktop') {
+      margin-top: 90px;
+    }
+  }
+
+  &__up {
+    position: relative;
+
+    display: none;
+
+    width: 48px;
+    height: 48px;
+    border: 1px solid $c-accent;
+    border-radius: 50%;
+
+    transition: transform $transition;
+
+    &::before {
+      content: '';
+
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+
+      width: 12px;
+      height: 12px;
+      border-top: 1px solid $c-accent;
+      border-left: 1px solid $c-accent;
+    }
+
+    @include on('tablet') {
+      display: block;
+      grid-column: 4 / 7;
+      grid-row: 1 / 5;
+      place-self: end end;
+
+      margin-bottom: 4px;
+    }
+
+    @include on('desktop') {
+      grid-column: 7 / 13;
+    }
+
+    @include on('wide') {
+      grid-column: 9 / 17;
+    }
+
+    @include on-hover {
+      transform: scale(1.2);
+    }
+  }
+}

@@ -6,9 +6,16 @@
 @use 'sticky-buy';
 @use 'typography';
 
+@use 'blocks/intro';
 @use 'blocks/header';
+@use 'blocks/menu';
 @use 'blocks/hero';
+@use 'blocks/video';
 @use 'blocks/gaming';
-@use 'blocks/product';
 @use 'blocks/showcase';
+@use 'blocks/product';
 @use 'blocks/about-us';
+@use 'blocks/tech';
+@use 'blocks/benefits';
+@use 'blocks/contact';
+@use 'blocks/footer';

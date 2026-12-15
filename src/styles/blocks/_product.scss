@@ -11,6 +11,10 @@
     row-gap: 16px;
 
     @include grid;
+
+    @include on('tablet') {
+      grid-template-rows: auto auto 1fr;
+    }
   }
 
   &__title,
@@ -42,6 +46,11 @@
     }
   }
 
+  &__title-accent {
+    font-weight: $fw-regular;
+    color: $c-accent;
+  }
+
   &__text {
     color: $c-gray;
 
@@ -55,15 +64,12 @@
 
     @include on('tablet') {
       grid-row: 3;
+      align-self: end;
     }
   }
 
-  &__title-accent {
-    font-weight: $fw-regular;
-    color: $c-accent;
-  }
-
   &__slider {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -82,6 +88,23 @@
     }
   }
 
+  &__counter {
+    display: none;
+
+    @include on('desktop') {
+      position: absolute;
+      top: 2px;
+      right: 100%;
+
+      display: block;
+
+      margin-right: 16px;
+
+      font-size: $fs-text-3-mob;
+      color: $c-accent;
+    }
+  }
+
   &__slides {
     @extend %reset-list;
   }
@@ -92,11 +115,12 @@
     object-fit: cover;
 
     @include on('tablet') {
-      aspect-ratio: 343 / 270;
+      aspect-ratio: 340 / 270;
     }
 
     @include on('desktop') {
-      aspect-ratio: 343 / 270;
+      aspect-ratio: auto;
+      height: 290px;
     }
   }
 
@@ -125,8 +149,14 @@
     display: none;
 
     @include on('desktop') {
+      position: absolute;
+      top: 100%;
+      left: 0;
+
       display: flex;
-      gap: 24px;
+      gap: 103px;
+
+      margin-top: 12px;
     }
   }
 

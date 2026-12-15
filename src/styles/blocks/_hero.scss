@@ -1,8 +1,6 @@
 @use '../utils/' as *;
 
 .hero {
-  background: $bg-gradient;
-
   &__container {
     @include grid;
 
