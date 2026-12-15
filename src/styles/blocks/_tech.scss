@@ -95,10 +95,27 @@
   }
 
   &__item {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+
+    aspect-ratio: 1;
+    width: 17.4%;
+
+    @include on('tablet') {
+      width: 62px;
+    }
+
     @include on('desktop') {
-      position: absolute;
+      transform: none;
+      aspect-ratio: auto;
       width: 250px;
     }
+  }
+
+  &__item:has(.tech__toggle[aria-expanded='true']) {
+    z-index: 10;
   }
 
   &__item--sensor {
@@ -180,22 +197,16 @@
     @extend %reset-button;
 
     position: absolute;
-    top: var(--y);
-    left: var(--x);
-    transform: translate(-50%, -50%);
+    top: 0;
+    left: 0;
 
-    aspect-ratio: 1;
-    width: 17.4%;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
 
     background-color: $c-accent;
 
     transition: opacity $transition;
-
-    @include on('tablet') {
-      width: 62px;
-      height: 62px;
-    }
 
     @include on-hover {
       opacity: 0.8;
@@ -236,21 +247,28 @@
 
   &__info {
     position: absolute;
-    z-index: 1;
+    z-index: 5;
     top: 100%;
-    left: 50%;
-    transform: translate(-50%);
+    left: 0;
 
     display: none;
 
     width: max-content;
-    max-width: 240px;
-    margin-top: 16px;
-    padding: 12px 16px;
-    border-radius: 4px;
+    max-width: 190px;
+    margin: 8px 0 0;
+    padding: 10px 14px;
+    border: 1px solid $c-accent;
+    border-radius: 8px;
 
     font-size: $fs-text-3-mob;
-    color: $c-background-color $c-dark;
+    color: $c-white;
+
+    background-color: rgba(5, 5, 15, 0.75);
+    backdrop-filter: blur(6px);
+
+    @include on('tablet') {
+      max-width: 250px;
+    }
 
     @include on('desktop') {
       position: static;
@@ -260,14 +278,39 @@
 
       width: auto;
       max-width: none;
-      margin-top: 0;
+      margin: 0;
       padding: 0;
+      border: none;
+
+      color: $c-dark;
 
       background: none;
+      backdrop-filter: none;
     }
   }
 
-  &[aria-expanded='true'] + .tech__info {
+  &__item--connection .tech__info {
+    right: 0;
+    left: auto;
+    max-width: 150px;
+
+    @include on('tablet') {
+      max-width: 250px;
+    }
+
+    @include on('desktop') {
+      max-width: none;
+    }
+  }
+
+  &__item--batteries .tech__info {
+    top: auto;
+    bottom: 100%;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
+  &__toggle[aria-expanded='true'] + .tech__info {
     display: block;
   }
 
@@ -283,7 +326,7 @@
   &__specs {
     @extend %reset-list;
 
-    margin-top: 8px;
+    margin-top: 6px;
 
     @include on('desktop') {
       margin-top: 20px;

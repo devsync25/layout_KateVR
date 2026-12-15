@@ -6,14 +6,1202 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Title</title>
+    <meta
+      name="description"
+      content="KatVR: virtual reality platform"
+    />
+    <title>KatVR</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="src/images/vr-favicon.png"
+    />
     <link
       rel="stylesheet"
       href="src/styles/main.scss"
     />
   </head>
+
   <body>
-    <h1>Hello Mate Academy</h1>
-    <script src="src/scripts/main.js"></script>
+    <main>
+      <div class="intro">
+        <header class="header">
+          <div class="container header__container">
+            <a
+              href="#"
+              class="header__logo"
+            >
+              <img
+                src="src/images/icon/logo.svg"
+                alt="KAT VR"
+                class="header__logo-img"
+              />
+            </a>
+
+            <button
+              class="header__lang"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="menu"
+              data-menu-open="language"
+            >
+              En
+            </button>
+
+            <nav class="header__nav">
+              <ul class="header__list">
+                <li class="header__item">
+                  <a
+                    href="#about"
+                    class="header__link"
+                  >
+                    About
+                  </a>
+                </li>
+
+                <li class="header__item">
+                  <a
+                    href="#tech"
+                    class="header__link"
+                  >
+                    Tech
+                  </a>
+                </li>
+
+                <li class="header__item">
+                  <a
+                    href="#benefits"
+                    class="header__link"
+                  >
+                    Benefits
+                  </a>
+                </li>
+
+                <li class="header__item">
+                  <a
+                    href="#contact"
+                    class="header__link"
+                  >
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <a
+              href="#contact"
+              class="button header__button"
+            >
+              Buy Now
+            </a>
+
+            <button
+              class="header__burger"
+              type="button"
+              aria-label="Open menu"
+              aria-expanded="false"
+              data-menu-open="main"
+            >
+              <span class="header__burger-line"></span>
+              <span class="header__burger-line"></span>
+              <span class="header__burger-line"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="container hero__container">
+            <picture class="hero__picture">
+              <source
+                media="(min-width: 1280px)"
+                srcset="src/images/hero/hero-desktop@2x.png"
+              />
+              <source
+                media="(min-width: 640px)"
+                srcset="src/images/hero/hero-tablet@2x.png"
+              />
+              <img
+                src="src/images/hero/hero-mobile@2x.png"
+                alt="KAT Loco sensors"
+                class="hero__img"
+              />
+            </picture>
+
+            <div class="hero__content">
+              <h1 class="hero__title">
+                THE NEW START OF
+                <span class="hero__title-accent">VR LOCOMOTION</span>
+              </h1>
+
+              <p class="hero__text">
+                Discover the most comprehensive VR Locomotion system, and unlock
+                infinite motion in any games on any platforms!
+              </p>
+              <p class="hero__price">1200$</p>
+
+              <button
+                class="play-button hero__play"
+                type="button"
+                data-video-open
+              >
+                <img
+                  src="src/images/hero/play.svg"
+                  alt=""
+                  class="play-button__icon"
+                />
+                <span class="play-button__text">Play Video</span>
+              </button>
+            </div>
+
+            <div class="hero__bottom">
+              <div class="hero__bottom-left">
+                <a
+                  href="#contact"
+                  class="hero__bottom-link"
+                  type="button"
+                  data-menu-open="help"
+                >
+                  FAQ
+                </a>
+                <a
+                  href="#contact"
+                  class="hero__bottom-link"
+                  data-menu-open="help"
+                >
+                  Help
+                </a>
+              </div>
+              <a
+                href="#gaming"
+                class="hero__more"
+              >
+                More
+              </a>
+
+              <div class="hero__bottom-right">
+                <button
+                  class="hero__bottom-link hero__bottom-link--active"
+                  type="button"
+                >
+                  Previous
+                </button>
+
+                <button
+                  class="hero__bottom-link"
+                  type="button"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="gaming"
+        id="gaming"
+      >
+        <div class="container gaming__container">
+          <h2 class="gaming__title">
+            MORE THAN
+            <span class="gaming__title-accent">GAMING!</span>
+          </h2>
+
+          <p class="gaming__subtitle">
+            This also made for people who are interested in...
+          </p>
+
+          <ul class="gaming__list">
+            <li class="gaming__item">
+              <img
+                src="src/images/icon/education.svg"
+                alt=""
+                class="gaming__icon"
+              />
+              <h3 class="gaming__item-title">EDUCATION</h3>
+              <p class="gaming__text">
+                Create educational simulations, trainings and much more with
+                unlimited virtual space and minimum physical space
+              </p>
+            </li>
+
+            <li class="gaming__item">
+              <img
+                src="src/images/icon/real-estate.svg"
+                alt=""
+                class="gaming__icon"
+              />
+              <h3 class="gaming__item-title">REAL ESTATE</h3>
+              <p class="gaming__text">
+                Design architectural projects in a deeply realistic environment
+                allowing visitors to freely walk around, and feel their vibe
+              </p>
+            </li>
+
+            <li class="gaming__item">
+              <img
+                src="src/images/icon/fitness.svg"
+                alt=""
+                class="gaming__icon"
+              />
+              <h3 class="gaming__item-title">FITNESS</h3>
+              <p class="gaming__text">
+                Combine business with pleasure, and discover countless ways to
+                stay fit while playing your favorite VR Games!
+              </p>
+            </li>
+
+            <li class="gaming__item">
+              <img
+                src="src/images/icon/social.svg"
+                alt=""
+                class="gaming__icon"
+              />
+              <h3 class="gaming__item-title">SOCIAL INTERACTIONS</h3>
+              <p class="gaming__text">
+                Hang out with your friends in the virtual world when you can’t
+                meet space requirements
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="showcase">
+        <section
+          class="product"
+          id="about"
+        >
+          <div class="container product__container">
+            <h2 class="product__title">
+              ABOUT
+              <span class="product__title-accent">PRODUCT</span>
+            </h2>
+
+            <div class="product__slider">
+              <span class="product__counter">1/5</span>
+              <ul class="product__slides">
+                <li class="product__slide">
+                  <img
+                    src="src/images/about-product/product-1.jpg"
+                    alt="KAT Loco sensor attached to a belt"
+                    class="product__img"
+                    loading="lazy"
+                  />
+                </li>
+              </ul>
+
+              <div
+                class="product__dots"
+                aria-hidden="true"
+              >
+                <span class="product__dot product__dot--active"></span>
+                <span class="product__dot"></span>
+                <span class="product__dot"></span>
+                <span class="product__dot"></span>
+                <span class="product__dot"></span>
+              </div>
+
+              <div class="product__controls">
+                <button
+                  type="button"
+                  class="product__control product__control--active"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  class="product__control"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+
+            <p class="product__text">
+              KAT loco is a foot-based VR locomotion system that gives complete
+              physical control over lower-body actions, allowing you to freely
+              walk, run, and carry out just any other movement in virtual
+              reality.
+            </p>
+
+            <button
+              type="button"
+              class="play-button product__play"
+              data-video-open
+            >
+              <img
+                src="src/images/hero/play.svg"
+                alt=""
+                class="play-button__icon"
+              />
+
+              <span class="play-button__text">Play Video</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="about-us">
+          <div class="container about-us__container">
+            <p class="about-us__hello">Hello,</p>
+            <h2 class="about-us__title">
+              NICE TO MEET
+              <span class="about-us__title-accent">YOU!</span>
+            </h2>
+            <p class="about-us__text">
+              KAT VR is an independent company dedicated to the research,
+              development, and sales of VR Locomotion products and solutions.
+              Founded in 2013, we have quickly grown to become one of the
+              world’s leading professional suppliers of VR games’ & simulations’
+              equipment
+            </p>
+
+            <div
+              class="about-us__decor"
+              aria-hidden="true"
+            >
+              <span class="about-us__decor-text">ABOUT US</span>
+              <span class="about-us__decor-text">ABOUT US</span>
+              <span class="about-us__decor-text">ABOUT US</span>
+              <span class="about-us__decor-text">ABOUT US</span>
+              <span class="about-us__decor-text">ABOUT US</span>
+              <span class="about-us__decor-text">ABOUT US</span>
+              <span class="about-us__decor-text">ABOUT US</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="tech"
+        id="tech"
+      >
+        <div class="container tech__container">
+          <h2 class="tech__title">
+            TECH
+            <span class="tech__title-accent">SPECS</span>
+          </h2>
+
+          <div class="tech__device">
+            <picture class="tech__picture">
+              <source
+                media="(min-width: 1280px)"
+                srcset="src/images/tech/tech-desktop.png"
+              />
+              <source
+                media="(min-width: 640px)"
+                srcset="src/images/tech/tech-tablet.png"
+              />
+              <img
+                src="src/images/tech/tech-mobile.png"
+                alt="KAT Loco sensor, top view"
+                class="tech__img"
+                loading="lazy"
+              />
+            </picture>
+
+            <ul class="tech__list">
+              <li class="tech__item tech__item--sensor">
+                <button
+                  class="tech__toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="tech-sensor"
+                  aria-label="Sensor specifications"
+                ></button>
+
+                <div
+                  class="tech__info"
+                  id="tech-sensor"
+                >
+                  <h3 class="tech__item-title">SENSOR</h3>
+                  <ul class="tech__specs">
+                    <li>Weight: 35g/1.23oz each</li>
+                    <li>Dimension: 50mm/1.97in</li>
+                    <li>24mm/0.94in</li>
+                    <li>Light: LED lights</li>
+                  </ul>
+                </div>
+                <picture>
+                  <source
+                    media="(min-width: 1920px)"
+                    srcset="src/images/tech/sensor-wide.svg"
+                  />
+                  <img
+                    src="src/images/tech/sensor-wide.svg"
+                    alt=""
+                    class="tech__line"
+                  />
+                </picture>
+              </li>
+
+              <li class="tech__item tech__item--connection">
+                <button
+                  class="tech__toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="tech-connection"
+                  aria-label="Connection specifications"
+                ></button>
+
+                <div
+                  class="tech__info"
+                  id="tech-connection"
+                >
+                  <h3 class="tech__item-title">CONNECTION</h3>
+                  <ul class="tech__specs">
+                    <li>Wireless: Bluetooth 4.2</li>
+                    <li>Signal range: 5m</li>
+                    <li>Receiver: USB 2.0 and above</li>
+                  </ul>
+                </div>
+                <picture>
+                  <source
+                    media="(min-width: 1920px)"
+                    srcset="src/images/tech/connection-wide.svg"
+                  />
+                  <img
+                    src="src/images/tech/connection.svg"
+                    alt=""
+                    class="tech__line"
+                  />
+                </picture>
+              </li>
+
+              <li class="tech__item tech__item--batteries">
+                <button
+                  class="tech__toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="tech-batteries"
+                  aria-label="Batteries specifications"
+                ></button>
+
+                <div
+                  class="tech__info"
+                  id="tech-batteries"
+                >
+                  <h3 class="tech__item-title">BATTERRIES</h3>
+                  <ul class="tech__specs">
+                    <li>Type: Lthium-lon polymer batteries</li>
+                    <li>Capacity: 370mAh</li>
+                    <li>Battery life: 10h of continuous use 150 hours</li>
+                    <li>on stand by</li>
+                    <li>Charging: Fast charging - 1 hour</li>
+                    <li>Charging voltage and current: 5V = 0.5A</li>
+                  </ul>
+                </div>
+                <picture>
+                  <source
+                    media="(min-width: 1920px)"
+                    srcset="src/images/tech/batteries-wide.svg"
+                  />
+                  <img
+                    src="src/images/tech/batteries.svg"
+                    alt=""
+                    class="tech__line"
+                  />
+                </picture>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="benefits"
+        id="benefits"
+      >
+        <div class="container benefits__container">
+          <h2 class="benefits__title">
+            WHY
+            <span class="benefits__title-accent">KAT LOCO?</span>
+          </h2>
+
+          <ul class="benefits__list">
+            <li class="benefits__item">
+              <img
+                src="src/images/benefits/compatible.svg"
+                alt=""
+                class="benefits__icon"
+              />
+              <h3 class="benefits__item-title">UNIVERSALLY COMPATIBLE</h3>
+              <p class="benefits__text">
+                KAT Loco offers universal compatibility across all major VR
+                headsets and...
+              </p>
+            </li>
+
+            <li class="benefits__item">
+              <img
+                src="src/images/benefits/control-panel.svg"
+                alt=""
+                class="benefits__icon"
+              />
+              <h3 class="benefits__item-title">VR/PC CONTROL PANEL</h3>
+              <p class="benefits__text">
+                Our Multifunctional Software allows for quick access to KAT
+                Loco’s...
+              </p>
+            </li>
+
+            <li class="benefits__item">
+              <img
+                src="src/images/benefits/wireless.svg"
+                alt=""
+                class="benefits__icon"
+              />
+              <h3 class="benefits__item-title">WIRELESS SENSORS</h3>
+              <p class="benefits__text">
+                What makes it even more advanced, KAT Loco is entirely wireless,
+                and..
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="contact"
+        id="contact"
+      >
+        <div class="container contact__container">
+          <p class="contact__hint">Have any questions?</p>
+          <h2 class="contact__title">
+            GET IN
+            <span class="contact__title-accent">TOUCH</span>
+          </h2>
+
+          <form
+            action="#"
+            class="contact__form"
+            novalidate
+          >
+            <div class="contact__field">
+              <input
+                class="contact__input"
+                id="contact-name"
+                type="text"
+                name="name"
+                placeholder="John Doe"
+                autocomplete="name"
+                aria-describedby="contact-name-error"
+                required
+              />
+              <label
+                for="contact-name"
+                class="contact__label"
+              >
+                Name*
+              </label>
+              <p
+                class="contact__error"
+                id="contact-name-error"
+                hidden
+              >
+                Please, fill your name*
+              </p>
+            </div>
+
+            <div class="contact__field">
+              <input
+                class="contact__input"
+                id="contact-email"
+                type="email"
+                name="email"
+                placeholder="name@example.com"
+                autocomplete="email"
+                aria-describedby="contact-email-error"
+                required
+              />
+              <label
+                for="contact-email"
+                class="contact__label"
+              >
+                Email*
+              </label>
+              <p
+                class="contact__error"
+                id="contact-email-error"
+                hidden
+              >
+                Please, enter a valid email*
+              </p>
+            </div>
+
+            <div class="contact__field">
+              <input
+                type="tel"
+                class="contact__input"
+                id="contact-phone"
+                name="phone"
+                placeholder="+1 234 567 8900"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="20"
+                pattern="\+?[0-9][0-9\s\-()]{6,18}"
+                aria-describedby="contact-phone-error"
+                required
+              />
+              <label
+                for="contact-phone"
+                class="contact__label"
+              >
+                Phone*
+              </label>
+              <p
+                class="contact__error"
+                id="contact-phone-error"
+                hidden
+              >
+                Please, enter a valid phone, e.g. +1 234 567 8900*
+              </p>
+            </div>
+
+            <div class="contact__field">
+              <textarea
+                class="contact__input contact__input--message"
+                id="contact-message"
+                name="message"
+                placeholder="Your message"
+                rows="3"
+                aria-describedby="contact-message-error"
+                required
+              ></textarea>
+              <label
+                class="contact__label"
+                for="contact-message"
+              >
+                Message*
+              </label>
+              <p
+                class="contact__error"
+                id="contact-message-error"
+                hidden
+              >Please, write a message</p>
+            </div>
+
+            <button
+              class="button contact__submit"
+              type="submit"
+            >
+              Contact Us
+            </button>
+          </form>
+
+          <p class="contact__note">
+            Our manager will reply you within 15 minutes
+          </p>
+
+          <address class="contact__details">
+            <a
+              href="tel:+8657186105373"
+              class="contact__link"
+            >
+              +86-0571-86105373
+            </a>
+            <a
+              href="mailto:global@katvr.com"
+              class="contact__link"
+            >
+              global@katvr.com
+            </a>
+            <a
+              href="mailto:overseas@katvr.com"
+              class="contact__link"
+            >
+              overseas@katvr.com
+            </a>
+          </address>
+
+          <a
+            href="#"
+            class="contact__up"
+            aria-label="Back to top"
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <a
+          href="#"
+          class="footer__logo"
+        >
+          <img
+            src="src/images/icon/logo.svg"
+            alt="KAT VR"
+            class="footer__logo-img"
+          />
+        </a>
+
+        <nav class="footer__nav">
+          <ul class="footer__list">
+            <li class="footer__item">
+              <a
+                href="#about"
+                class="footer__link"
+              >
+                About
+              </a>
+            </li>
+            <li class="footer__item">
+              <a
+                href="#tech"
+                class="footer__link"
+              >
+                Tech
+              </a>
+            </li>
+            <li class="footer__item">
+              <a
+                href="#benefits"
+                class="footer__link"
+              >
+                Benefits
+              </a>
+            </li>
+            <li class="footer__item">
+              <a
+                href="#contact"
+                class="footer__link"
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <address class="footer__contacts">
+          <a
+            href="tel:+8657186105373"
+            class="footer__contact"
+          >
+            +86-0571-86105373
+          </a>
+          <a
+            href="mailto:global@katvr.com"
+            class="footer__contact"
+          >
+            global@katvr.com
+          </a>
+          <a
+            href="mailto:overseas@katvr.com"
+            class="footer__contact"
+          >
+            overseas@katvr.com
+          </a>
+        </address>
+
+        <ul class="footer__socials">
+          <li class="footer__social-item">
+            <a
+              href="https://www.facebook.com/katvr.global/"
+              class="footer__social"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KAT VR on Facebook"
+            >
+              <img
+                src="src/images/icon/facebook.svg"
+                alt=""
+                class="footer__social-icon"
+              />
+            </a>
+          </li>
+
+          <li class="footer__social-item">
+            <a
+              href="https://x.com/katvrwalk"
+              class="footer__social"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KAT VR on X (Twitter)"
+            >
+              <img
+                src="src/images/icon/twitter.svg"
+                alt=""
+                class="footer__social-icon"
+              />
+            </a>
+          </li>
+
+          <li class="footer__social-item">
+            <a
+              href="https://www.youtube.com/@KATVR"
+              class="footer__social"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KAT VR on YouTube"
+            >
+              <img
+                src="src/images/icon/youtube.svg"
+                alt=""
+                class="footer__social-icon"
+              />
+            </a>
+          </li>
+
+          <li class="footer__social-item">
+            <a
+              href="https://www.reddit.com/r/KATVR"
+              class="footer__social"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KAT VR on Reddit"
+            >
+              <img
+                src="src/images/icon/reddit.svg"
+                alt=""
+                class="footer__social-icon"
+              />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <div class="sticky-buy">
+      <div class="container sticky-buy__container">
+        <a
+          href="#contact"
+          class="button sticky-buy__button"
+        >
+          Buy Now
+        </a>
+      </div>
+    </div>
+
+    <dialog
+      class="menu"
+      id="menu"
+      aria-label="Site menu"
+    >
+      <div
+        class="menu__screen"
+        data-screen="main"
+      >
+        <button
+          class="menu__close"
+          type="button"
+          aria-label="Close menu"
+          data-menu-close
+        ></button>
+
+        <nav class="menu__nav">
+          <ul class="menu__list">
+            <li class="menu__item">
+              <a
+                href="#about"
+                class="menu__link"
+                data-menu-close
+              >
+                About
+              </a>
+            </li>
+
+            <li class="menu__item">
+              <a
+                href="#tech"
+                class="menu__link"
+                data-menu-close
+              >
+                Tech
+              </a>
+            </li>
+
+            <li class="menu__item">
+              <a
+                href="#benefits"
+                class="menu__link"
+                data-menu-close
+              >
+                Benefits
+              </a>
+            </li>
+
+            <li class="menu__item">
+              <a
+                href="#contact"
+                class="menu__link"
+                data-menu-close
+              >
+                Contact
+              </a>
+            </li>
+
+            <li class="menu__item">
+              <button
+                class="menu__link"
+                type="button"
+                data-menu-open="language"
+              >
+                Language
+              </button>
+            </li>
+
+            <li class="menu__item">
+              <button
+                class="menu__link"
+                type="button"
+                data-menu-open="help"
+              >
+                FAQ
+              </button>
+            </li>
+
+            <li class="menu__item">
+              <button
+                class="menu__link"
+                type="button"
+                data-menu-open="help"
+              >
+                Help
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div
+        class="menu__screen"
+        data-screen="language"
+        hidden
+      >
+        <button
+          class="menu__back"
+          type="button"
+          aria-label="Back to menu"
+          data-menu-back
+        ></button>
+
+        <ul class="menu__list">
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              aria-current="true"
+              data-code="En"
+            >
+              English
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="Ar"
+            >
+              Arabic
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="Zh"
+            >
+              Chinese (Simplified)
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="Zh"
+            >
+              Chinese (Traditional)
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="Fr"
+            >
+              French
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="De"
+            >
+              German
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="It"
+            >
+              Italian
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="Pl"
+            >
+              Polish
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="Ru"
+            >
+              Russian
+            </button>
+          </li>
+
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-code="Uk"
+            >
+              Ukrainian
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="menu__screen"
+        data-screen="help"
+        hidden
+      >
+        <button
+          class="menu__close"
+          type="button"
+          aria-label="Close help"
+          data-menu-close
+        ></button>
+
+        <h2 class="menu__title">
+          HOW CAN WE
+          <span class="menu__title-accent">help</span>
+          you?
+        </h2>
+
+        <p class="menu__text">
+          Welcome to our help center. Our goal is to make the process of getting
+          acquainted and purchase as easy and pleasant as possible. Need help
+          with your KAT VR loco product? Many product questions can be resolved
+          by reviewing our Product Support
+          <a
+            href="#"
+            class="menu__inline-link"
+          >
+            FAQs
+          </a>
+          .
+        </p>
+
+        <p class="menu__text">
+          Please also feel free to
+          <a
+            href="#contact"
+            class="menu__inline-link"
+            data-menu-close
+          >
+            Contact Us
+          </a>
+          directly should you need anything further. We’re happy to help.
+        </p>
+
+        <ul class="menu__links">
+          <li class="menu__item">
+            <a
+              href="#"
+              class="menu__inline-link"
+            >
+              Instruction manual
+            </a>
+          </li>
+
+          <li class="menu__item">
+            <a
+              href="#"
+              class="menu__inline-link"
+            >
+              Where to go for a warranty
+            </a>
+          </li>
+
+          <li class="menu__item">
+            <a
+              href="#"
+              class="menu__inline-link"
+            >
+              Service Policy
+            </a>
+          </li>
+        </ul>
+
+        <address class="menu__contacts">
+          <a
+            href="tel:+86057186105373"
+            class="menu__contact"
+          >
+            +86-0571-86105373
+          </a>
+          <a
+            href="mailto:global@katvr.com"
+            class="menu__contact"
+          >
+            global@katvr.com
+          </a>
+          <a
+            href="mailto:overseas@katvr.com"
+            class="menu__contact"
+          >
+            overseas@katvr.com
+          </a>
+        </address>
+      </div>
+    </dialog>
+
+    <dialog
+      class="video"
+      id="video"
+      aria-label="Video"
+      data-src="https://www.youtube.com/embed/SvTbB19bvIw?autoplay=1"
+    >
+      <button
+        class="video__close"
+        type="button"
+        aria-label="Close video"
+        data-video-close
+      ></button>
+
+      <iframe
+        class="video__frame"
+        src="about:blank"
+        title="KAT Loco video"
+        allow="autoplay; fullscreen; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </dialog>
+
+    <script
+      type="module"
+      src="/src/scripts/main.js"
+    ></script>
   </body>
 </html>

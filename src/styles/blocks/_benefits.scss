@@ -86,6 +86,8 @@
   }
 
   &__text {
+    cursor: pointer;
+
     overflow: hidden;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -95,6 +97,8 @@
     color: $c-gray;
 
     @include on('tablet') {
+      cursor: auto;
+
       overflow: visible;
       display: block;
       -webkit-line-clamp: none;
@@ -103,5 +107,12 @@
       font-size: $fs-text-2;
       line-height: 1.7;
     }
+  }
+
+  &__text--expsnded {
+    overflow: visible;
+    display: block;
+    -webkit-line-clamp: none;
+    line-clamp: none;
   }
 }
